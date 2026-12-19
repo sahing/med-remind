@@ -4,7 +4,7 @@ This is an authenticated test-only deployment, not an approved pharmacy producti
 
 ## Deploy
 
-Use a Wrangler release supporting SQLite Durable Objects and asset bindings (tested target: 4.176.0). In your Cloudflare account enable Workers Free; do not upgrade. The prescribed deployment name is `medremind-staging`. Keep `workers.dev` and preview URLs disabled. Install/use Wrangler in a trusted authenticated shell or connect a GitHub branch specifically for this project.
+Use a Wrangler release supporting SQLite Durable Objects and asset bindings (tested target: 4.176.0). In your Cloudflare account enable Workers Free; do not upgrade. The prescribed deployment name is `med-remind`. Keep `workers.dev` and preview URLs disabled. Install/use Wrangler in a trusted authenticated shell or connect a GitHub branch specifically for this project.
 
 Define five unique private secrets in the Worker: `DATA_KEY`, `PASSWORD_PEPPER`, `SETUP_TOKEN`, `STAGING_GATE`, and `CRON_SECRET`. Generate each separately with Node `randomBytes(32).toString('hex')` from a trusted terminal or password manager. Keep the values in a private vault, never Git or chat. Loss of the data key prevents existing test data from opening; do not rotate keys over a populated database without a migration. The app fails closed when the secrets are missing.
 
