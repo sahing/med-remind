@@ -4,3 +4,7 @@
 data/
 node_modules/
 *.sqlite*
+
+.dev.vars
+.dev.vars.*
+.wrangler/
