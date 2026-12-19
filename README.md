@@ -66,3 +66,7 @@ MedRemind/
 ## Test status
 
 Seven automated tests passed in the local Node environment, including an end-to-end HTTP workflow with protected setup, two isolated pharmacies, a sale, manual reminder confirmation, public opt-out, payment approval, duplicate approval prevention, suspension and read-only access. JavaScript syntax checks passed. A real browser navigation test was blocked by the execution environment's browser policy; visual interaction, offline PWA behavior, Lighthouse, and production OAuth/provisioning still require testing. No real data or credentials are bundled.
+
+## Cloudflare Workers staging
+
+See [CLOUDFLARE-STAGING.md](CLOUDFLARE-STAGING.md) for the separate Workers Free test build.
