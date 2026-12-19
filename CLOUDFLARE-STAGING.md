@@ -17,3 +17,5 @@ Verify the staging banner, browser gate, owner setup and one-time lock, pharmacy
 ## Reproduce localhost Workers checks
 
 In an ignored `.dev.vars` file, set the five staging secrets to independently generated test-only values. Set `APP_ORIGIN=https://127.0.0.1:18760`. Start `wrangler dev` on loopback with the local HTTPS protocol and a locally trusted test certificate for 127.0.0.1; pass a unique `--persist-to` directory. If needed set `NODE_EXTRA_CA_CERTS` to that test certificate. Run `node test/worker-smoke.mjs`, restart the same local Worker against that same isolated persistence directory, and run `node test/worker-smoke.mjs --after-restart`. Never run this script against production or a real pharmacy. It creates fictional accounts and transactions and expects a fresh local database for its first invocation.
+
+For Git-backed builds of the existing Worker, select `feat/cloudflare-free-staging` as the production branch of **this staging Worker**. Keep the application's `main` branch unchanged.
