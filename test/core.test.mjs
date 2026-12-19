@@ -5,3 +5,9 @@ test('sale calculates refill, idempotent retry, repeat purchase, consent',()=>{c
 test('daily reminders end at course end',()=>{const t=emptyTenant();saveSale(t,{customer:{name:'Test',phone:'9999999999',consent:true},items:[{name:'Sample',days:2,date:'2026-12-01',regular:true,daily:true,times:['08:00','20:00']}]});assert.equal(generateReminders(t,'2026-12-02','09:00'),2);assert.equal(generateReminders(t,'2026-12-03','23:00'),0)});
 test('separate tenant databases and encrypted persisted data',async()=>{const root=mkdtempSync(join(tmpdir(),'mr-')),box=cryptoBox('ab'.repeat(32));try{const a=new Store({dir:join(root,'a'),box}),b=new Store({dir:join(root,'b'),box});await a.update(emptyTenant,t=>saveCustomer(t,{name:'Only A',phone:'9999999999'}));assert.equal((await a.read(emptyTenant)).data.customers.length,1);assert.equal((await b.read(emptyTenant)).data.customers.length,0);a.db.close();b.db.close()}finally{rmSync(root,{recursive:true,force:true})}});
 test('suspension and expiry',()=>{assert(!active({status:'suspended',expiry:'2099-01-01'}));assert(!active({status:'active',expiry:'2000-01-01'}));assert(active({status:'trial',expiry:'2099-01-01'}))});
+test('complimentary pharmacy bypasses expiry but never suspension',()=>{
+ const expired={expiry:'2000-01-01',status:'trial'};
+ assert(active({...expired,plan:0}));
+ assert(!active({...expired,plan:29}));
+ assert(!active({...expired,plan:0,status:'suspended'}));
+});
